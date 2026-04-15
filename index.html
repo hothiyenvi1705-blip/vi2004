@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Profile - Hồ Thị Yến Vi</title>
+  <style>
+    :root {
+      --bg: #060b1d;
+      --card: rgba(16, 24, 56, 0.88);
+      --accent: #ff6b6b;
+      --accent2: #7c5cff;
+      --text: #f7f8ff;
+      --muted: #bec3dc;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(124, 92, 255, 0.35), transparent 35%),
+        linear-gradient(180deg, #0b0f24 0%, #08111f 55%, #0c1432 100%);
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 32px 20px;
+      position: relative;
+    }
+
+    .profile-card {
+      width: min(100%, 980px);
+      padding: 36px;
+      border-radius: 32px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(124, 92, 255, 0.2), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(255, 107, 107, 0.16), transparent 28%);
+      pointer-events: none;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .portrait {
+      position: relative;
+      width: 100%;
+      max-width: 260px;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .profile-details {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .eyebrow span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6b6b, #7c5cff);
+    }
+
+    .name {
+      font-size: clamp(2.1rem, 4vw, 3.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+
+    .role {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .bio {
+      max-width: 640px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .button,
+    .gift-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 160px;
+      padding: 16px 22px;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+    }
+
+    .button {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .button:hover,
+    .gift-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.facebook {
+      background: linear-gradient(135deg, #1877f2 0%, #4d82ff 100%);
+      color: #fff;
+    }
+
+    .button.zalo {
+      background: linear-gradient(135deg, #009fe8 0%, #5cc6ff 100%);
+      color: #fff;
+    }
+
+    .gift-button {
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ffb347 100%);
+      box-shadow: 0 16px 30px rgba(255, 107, 107, 0.28);
+    }
+
+    .gift-button span {
+      display: inline-flex;
+      transform: translateY(-1px);
+    }
+
+    .message-form {
+      margin-top: 32px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field label,
+    .field span {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(124, 92, 255, 0.8);
+      box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.12);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .submit-button {
+      min-width: 180px;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #7c5cff 0%, #ff6b6b 100%);
+      color: #fff;
+      box-shadow: 0 18px 36px rgba(124, 92, 255, 0.24);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(4, 12, 32, 0.78);
+      z-index: 1000;
+      padding: 24px;
+    }
+
+    .popup-card {
+      width: min(100%, 440px);
+      background: rgba(12, 18, 50, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .popup-card h2 {
+      margin-bottom: 16px;
+      font-size: 1.75rem;
+      letter-spacing: -0.04em;
+    }
+
+    .popup-card p {
+      margin-bottom: 24px;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.8;
+    }
+
+    .popup-close {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .popup-close:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .game-card {
+      margin-top: 40px;
+      padding: 28px;
+      border-radius: 32px;
+      background: rgba(10, 16, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .game-header h2 {
+      font-size: 1.85rem;
+      margin: 0;
+    }
+
+    .game-info {
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .game-canvas-wrapper {
+      border-radius: 28px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, rgba(124, 92, 255, 0.12), transparent 45%),
+        linear-gradient(180deg, rgba(6, 11, 29, 0.92) 0%, rgba(11, 17, 39, 1) 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .game-canvas {
+      width: 100%;
+      min-height: 360px;
+      display: block;
+    }
+
+    .game-controls {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      justify-content: space-between;
+    }
+
+    .game-score,
+    .game-lives {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .firework-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 800px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="profile-card">
+      <div class="profile-grid">
+        <div class="portrait">
+          <img src="https://cdn.phototourl.com/free/2026-04-15-c154f3d4-dde7-49fd-a774-990c803230ed.jpg" alt="Avatar Hồ Thị Yến Vi" />
+        </div>
+        <div class="profile-details">
+          <div class="eyebrow"><span></span>Digital Profile</div>
+          <h1 class="name">Hồ Thị Yến Vi</h1>
+          <p class="role">Phó Leader tại Homi</p>
+          <p class="bio">Xin chào!</p>
+          <div class="buttons">
+            <a class="button facebook" href="https://www.facebook.com/yenvi17052004/" target="_blank" rel="noreferrer">Facebook</a>
+            <a class="button zalo" href="https://chat.zalo.me/0344700316" target="_blank" rel="noreferrer">Zalo</a>
+            <button class="gift-button" id="giftButton" type="button"><span>🎁</span>Tặng quà</button>
+          </div>
+          <form class="message-form" id="messageForm">
+            <div class="field-grid">
+              <label class="field">
+                <span>Người gửi</span>
+                <input type="text" id="senderName" placeholder="Nhập tên của bạn" required />
+              </label>
+              <label class="field">
+                <span>Liên hệ</span>
+                <input type="text" id="senderContact" placeholder="Zalo, email hoặc số điện thoại" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Nội dung tin nhắn</span>
+              <textarea id="senderMessage" placeholder="Viết lời nhắn gửi đến Hồ Thị Yến Vi..." required></textarea>
+            </label>
+            <div class="submit-row">
+              <button class="submit-button" type="submit">Gửi tin nhắn</button>
+              <span class="footer-note">Tin nhắn sẽ hiển thị trong popup xác nhận chuyên nghiệp.</span>
+            </div>
+          </form>
+          <p class="footer-note">Giao diện đẹp và hiện đại dành cho hồ sơ cá nhân chuyên nghiệp.</p>
+        </div>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="game-header">
+        <div>
+          <div class="eyebrow"><span></span>Mini Game</div>
+          <h2>Fruit Slash</h2>
+        </div>
+        <button class="submit-button" id="startGameButton" type="button">Bắt đầu</button>
+      </div>
+      <p class="game-info">Chém trái cây ngay trên trang cá nhân! Giữ chuột trái và kéo lên trên trái cây bay để ghi điểm. Mỗi lần bỏ lỡ làm giảm lượt chơi.</p>
+      <div class="game-canvas-wrapper">
+        <canvas class="game-canvas" id="gameCanvas"></canvas>
+      </div>
+      <div class="game-controls">
+        <div class="game-score">Điểm: <strong id="gameScore">0</strong></div>
+        <div class="game-lives">Lượt: <strong id="gameLives">3</strong></div>
+      </div>
+    </div>
+    <canvas class="firework-canvas" id="fireworkCanvas"></canvas>
+    <div class="popup-overlay" id="popupOverlay">
+      <div class="popup-card">
+        <h2>Đã nhận tin nhắn</h2>
+        <p id="popupText"></p>
+        <button class="popup-close" id="popupClose" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('fireworkCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    class Particle {
+      constructor(x, y, hue) {
+        this.x = x;
+        this.y = y;
+        this.speed = randomBetween(2, 8);
+        this.angle = randomBetween(0, Math.PI * 2);
+        this.size = randomBetween(2, 5);
+        this.decay = randomBetween(0.92, 0.98);
+        this.alpha = 1;
+        this.hue = hue;
+      }
+
+      update() {
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
+        this.speed *= 0.96;
+        this.alpha *= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = `hsl(${this.hue}, 100%, 70%)`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function explode(x, y) {
+      const hue = randomBetween(0, 360);
+      const count = 120;
+      for (let i = 0; i < count; i += 1) {
+        particles.push(new Particle(x, y, hue));
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i -= 1) {
+        const p = particles[i];
+        p.update();
+        if (p.alpha <= 0.03) {
+          particles.splice(i, 1);
+          continue;
+        }
+        p.draw();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    const telegramToken = "8753821277:AAFUdPQ0vOAOuBqN2hS-low0PQZh1Eb6pKU";
+    const telegramChatId = "6994489400";
+
+    const gameCanvas = document.getElementById('gameCanvas');
+    const gameCtx = gameCanvas.getContext('2d');
+    const gameScore = document.getElementById('gameScore');
+    const gameLives = document.getElementById('gameLives');
+    const startGameButton = document.getElementById('startGameButton');
+    const gameInfo = document.querySelector('.game-info');
+
+    const gameState = {
+      active: false,
+      score: 0,
+      lives: 3,
+      fruits: [],
+      lastSpawn: 0,
+      spawnInterval: 1100,
+    };
+
+    function resizeGameCanvas() {
+      gameCanvas.width = gameCanvas.clientWidth;
+      gameCanvas.height = 360;
+    }
+
+    window.addEventListener('resize', resizeGameCanvas);
+    resizeGameCanvas();
+
+    function spawnFruit() {
+      const type = Math.floor(randomBetween(0, 4));
+      const size = randomBetween(24, 32);
+      const palette = [
+        { color: '#f15a24', leaf: '#4a7a2f' },
+        { color: '#f9c74f', leaf: '#5b8d36' },
+        { color: '#6ab04c', leaf: '#2f6b2f' },
+        { color: '#e63946', leaf: '#3e7b44' },
+      ];
+      const variant = palette[type];
+      gameState.fruits.push({
+        x: randomBetween(size, gameCanvas.width - size),
+        y: gameCanvas.height + size,
+        radius: size,
+        speedY: randomBetween(-6.5, -4.5),
+        color: variant.color,
+        leafColor: variant.leaf,
+      });
+    }
+
+    function drawFruit(fruit) {
+      const gradient = gameCtx.createRadialGradient(
+        fruit.x - fruit.radius * 0.3,
+        fruit.y - fruit.radius * 0.4,
+        fruit.radius * 0.2,
+        fruit.x,
+        fruit.y,
+        fruit.radius
+      );
+      gradient.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+      gradient.addColorStop(0.3, fruit.color);
+      gradient.addColorStop(1, fruit.color);
+
+      gameCtx.beginPath();
+      gameCtx.fillStyle = gradient;
+      gameCtx.arc(fruit.x, fruit.y, fruit.radius, 0, Math.PI * 2);
+      gameCtx.fill();
+      gameCtx.strokeStyle = 'rgba(255,255,255,0.18)';
+      gameCtx.lineWidth = 2;
+      gameCtx.stroke();
+
+      gameCtx.save();
+      gameCtx.translate(fruit.x + fruit.radius * 0.35, fruit.y - fruit.radius * 0.7);
+      gameCtx.rotate(-0.7);
+      gameCtx.fillStyle = fruit.leafColor;
+      gameCtx.beginPath();
+      gameCtx.moveTo(0, 0);
+      gameCtx.quadraticCurveTo(10, -14, 26, -8);
+      gameCtx.quadraticCurveTo(16, 4, 0, 0);
+      gameCtx.fill();
+      gameCtx.restore();
+    }
+
+    const slashTrail = [];
+    let isSlashing = false;
+
+    function drawSlash() {
+      if (slashTrail.length < 2) return;
+      gameCtx.save();
+      gameCtx.lineWidth = 12;
+      gameCtx.lineJoin = 'round';
+      const grad = gameCtx.createLinearGradient(
+        slashTrail[0].x,
+        slashTrail[0].y,
+        slashTrail[slashTrail.length - 1].x,
+        slashTrail[slashTrail.length - 1].y
+      );
+      grad.addColorStop(0, 'rgba(255,255,255,0.8)');
+      grad.addColorStop(1, 'rgba(255,109,109,0.0)');
+      gameCtx.strokeStyle = grad;
+      gameCtx.beginPath();
+      gameCtx.moveTo(slashTrail[0].x, slashTrail[0].y);
+      for (let i = 1; i < slashTrail.length; i += 1) {
+        gameCtx.lineTo(slashTrail[i].x, slashTrail[i].y);
+      }
+      gameCtx.stroke();
+      gameCtx.restore();
+    }
+
+    function addSlashPoint(x, y) {
+      slashTrail.push({ x, y, time: Date.now() });
+      if (slashTrail.length > 16) slashTrail.shift();
+    }
+
+    function clearOldSlashPoints() {
+      const now = Date.now();
+      while (slashTrail.length > 0 && now - slashTrail[0].time > 150) {
+        slashTrail.shift();
+      }
+    }
+
+    function checkSlashHits(x, y) {
+      for (let i = gameState.fruits.length - 1; i >= 0; i -= 1) {
+        const fruit = gameState.fruits[i];
+        const distance = Math.hypot(fruit.x - x, fruit.y - y);
+        if (distance <= fruit.radius + 10) {
+          gameState.fruits.splice(i, 1);
+          gameState.score += 10;
+          updateGameUI();
+          const canvasRect = gameCanvas.getBoundingClientRect();
+          explode(canvasRect.left + x, canvasRect.top + y);
+          return;
+        }
+      }
+    }
+
+    function updateGameUI() {
+      gameScore.textContent = String(gameState.score);
+      gameLives.textContent = String(gameState.lives);
+    }
+
+    function endGame() {
+      gameState.active = false;
+      gameInfo.textContent = `Trò chơi kết thúc! Điểm của bạn: ${gameState.score}. Nhấn Bắt đầu để chơi lại.`;
+      startGameButton.textContent = 'Chơi lại';
+    }
+
+    function gameLoop(timestamp) {
+      if (!gameState.active) return;
+
+      if (!gameState.lastSpawn) {
+        gameState.lastSpawn = timestamp;
+      }
+
+      const delta = timestamp - gameState.lastSpawn;
+      if (delta > gameState.spawnInterval) {
+        spawnFruit();
+        gameState.lastSpawn = timestamp;
+        gameState.spawnInterval = Math.max(600, gameState.spawnInterval - 8);
+      }
+
+      gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+      gameCtx.fillStyle = 'rgba(255,255,255,0.05)';
+      gameCtx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
+
+      for (let i = gameState.fruits.length - 1; i >= 0; i -= 1) {
+        const fruit = gameState.fruits[i];
+        fruit.x += randomBetween(-0.3, 0.3);
+        fruit.y += fruit.speedY;
+        drawFruit(fruit);
+
+        if (fruit.y + fruit.radius < 0) {
+          gameState.fruits.splice(i, 1);
+          gameState.lives -= 1;
+          if (gameState.lives <= 0) {
+            endGame();
+            break;
+          }
+          updateGameUI();
+        }
+      }
+
+      drawSlash();
+      clearOldSlashPoints();
+
+      if (gameState.active) {
+        requestAnimationFrame(gameLoop);
+      }
+    }
+
+    gameCanvas.addEventListener('mousedown', (event) => {
+      if (!gameState.active) return;
+      isSlashing = true;
+      const rect = gameCanvas.getBoundingClientRect();
+      addSlashPoint(event.clientX - rect.left, event.clientY - rect.top);
+    });
+
+    gameCanvas.addEventListener('mousemove', (event) => {
+      if (!gameState.active || !isSlashing) return;
+      const rect = gameCanvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      addSlashPoint(x, y);
+      checkSlashHits(x, y);
+    });
+
+    gameCanvas.addEventListener('mouseup', () => {
+      isSlashing = false;
+    });
+
+    gameCanvas.addEventListener('mouseleave', () => {
+      isSlashing = false;
+    });
+
+    startGameButton.addEventListener('click', () => {
+      gameState.active = true;
+      gameState.score = 0;
+      gameState.lives = 3;
+      gameState.fruits = [];
+      gameState.lastSpawn = 0;
+      gameState.spawnInterval = 1100;
+      gameInfo.textContent = 'Chém trái cây lên trên canvas để ghi điểm. Đừng để chúng rơi mất!';
+      updateGameUI();
+      requestAnimationFrame(gameLoop);
+    });
+
+    document.getElementById('giftButton').addEventListener('click', () => {
+      const x = randomBetween(0.2 * window.innerWidth, 0.8 * window.innerWidth);
+      const y = randomBetween(0.2 * window.innerHeight, 0.6 * window.innerHeight);
+      explode(x, y);
+      explode(x + randomBetween(-120, 120), y + randomBetween(-80, 80));
+      explode(x + randomBetween(-180, 180), y + randomBetween(-120, 120));
+    });
+
+    const popupOverlay = document.getElementById('popupOverlay');
+    const popupText = document.getElementById('popupText');
+    const popupClose = document.getElementById('popupClose');
+
+    function sendToTelegram(name, contact, message) {
+      const text = `🔔 *Tin nhắn mới từ Profile*\n\n👤 Người gửi: ${name}\n📧 Liên hệ: ${contact || 'Không có'}\n💬 Nội dung: ${message}`;
+      const url = `https://api.telegram.org/bot${telegramToken}/sendMessage?chat_id=${telegramChatId}&text=${encodeURIComponent(text)}&parse_mode=Markdown`;
+
+      return fetch(url)
+        .then(res => {
+          if (!res.ok) {
+            throw new Error('Telegram lỗi');
+          }
+          return res.json();
+        });
+    }
+
+    document.getElementById('messageForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const contact = document.getElementById('senderContact').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      if (!name || !message) {
+        alert('Vui lòng nhập đủ tên và lời nhắn nhé Vi!');
+        return;
+      }
+
+      sendToTelegram(name, contact, message)
+        .then(() => {
+          alert('Gửi thành công! Kiểm tra Telegram của bạn nhé.');
+          document.getElementById('senderName').value = '';
+          document.getElementById('senderContact').value = '';
+          document.getElementById('senderMessage').value = '';
+
+          popupText.innerHTML = `
+            <strong>${name}</strong> đã gửi một tin nhắn.<br />
+            ${contact ? `<span>${contact}</span><br /><br />` : ''}
+            ${message}
+          `;
+          popupOverlay.style.display = 'grid';
+        })
+        .catch(() => {
+          alert('Lỗi rồi! Kiểm tra lại Token hoặc Chat ID.');
+        });
+    });
+
+    popupClose.addEventListener('click', () => {
+      popupOverlay.style.display = 'none';
+    });
+
+    popupOverlay.addEventListener('click', (event) => {
+      if (event.target === popupOverlay) {
+        popupOverlay.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
